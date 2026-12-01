@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { KindChecklist, KindChecklistToggle } from "@/components/KindChecklist";
 import { btn, Card, CopyButton, Field, inputCls, Notice } from "@/components/ui";
 import { DEMO_TODAY } from "@/lib/demo-data";
 import { addWorker, newId, newToken, upcomingDays } from "@/lib/farm";
@@ -34,10 +35,10 @@ export default function WorkersPage() {
             ))}
           </select>
         </Field>
+        <KindChecklist kind={kind} />
         <Field label="連絡先（LINEの名前や電話番号。なくてもよい）" htmlFor="w-contact">
           <input id="w-contact" className={inputCls} value={contact} onChange={(e) => setContact(e.target.value)} />
         </Field>
-        <p className="text-xs text-muted">在留資格などの確認は、アプリでは行いません。</p>
         <button
           type="button"
           className={btn.main}
@@ -68,6 +69,7 @@ export default function WorkersPage() {
                 <b>{w.name}</b>
                 <span className="text-sm text-muted">{w.kind}</span>
               </div>
+              <KindChecklistToggle kind={w.kind} />
               <div className="text-sm text-muted">
                 {unanswered > 0 ? `まだ答えていない作業日: ${unanswered}日` : "これからの作業日に、すべて答えています"}
               </div>

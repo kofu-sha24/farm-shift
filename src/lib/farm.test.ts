@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { addDays, daysBetween, formatShort } from "./dates";
+import { CHECKLIST } from "./checklist";
+import { WORKER_KINDS } from "./types";
 import { createDemoState, DEMO_TODAY, TEMPLATES } from "./demo-data";
 import {
   addDay,
@@ -124,5 +126,11 @@ describe("実績と集計", () => {
     const s = createDemoState();
     s.workers[0] = { ...s.workers[0], name: "鈴木,一郎" };
     expect(summaryCsv(monthlySummary(s, "2026-10"))).toContain('"鈴木,一郎"');
+  });
+});
+
+describe("区分ごとの確認しておくこと", () => {
+  it("すべての区分に、確認項目がある", () => {
+    for (const kind of WORKER_KINDS) expect(CHECKLIST[kind].length).toBeGreaterThan(0);
   });
 });

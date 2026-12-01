@@ -69,6 +69,8 @@ const W: [string, string, Worker["kind"], string][] = [
   ["w9", "石井 さとみ", "週末", "ishii-u7y3a9hm"],
   ["w10", "山本 進", "近所の手伝い", "yamamoto-g4k6q8zc"],
   ["w11", "山並 優子", "家族", "yamanami-c3f5w9es"],
+  ["w12", "マリア・サントス", "特定技能", "santos-v6r2m8kd"],
+  ["w13", "リー・ジュン", "留学生", "li-t9w4b3np"],
 ];
 
 /** デモで最初に開く働き手（鈴木さん） */
