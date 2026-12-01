@@ -21,12 +21,43 @@ export default function WorkersPage() {
   return (
     <>
       <h1 className="text-xl font-bold">働き手（{state.workers.length}人）</h1>
+      <Card className="border-2 border-primary">
+        <b>働き手を追加</b>
+        {msg && <Notice>{msg}</Notice>}
+        <Field label="名前" htmlFor="w-name">
+          <input id="w-name" className={inputCls} value={name} onChange={(e) => setName(e.target.value)} />
+        </Field>
+        <Field label="区分" htmlFor="w-kind">
+          <select id="w-kind" className={inputCls} value={kind} onChange={(e) => setKind(e.target.value as WorkerKind)}>
+            {WORKER_KINDS.map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </select>
+        </Field>
+        <Field label="連絡先（LINEの名前や電話番号。なくてもよい）" htmlFor="w-contact">
+          <input id="w-contact" className={inputCls} value={contact} onChange={(e) => setContact(e.target.value)} />
+        </Field>
+        <p className="text-xs text-muted">在留資格などの確認は、アプリでは行いません。</p>
+        <button
+          type="button"
+          className={btn.main}
+          disabled={!name.trim()}
+          onClick={() => {
+            update((s) => addWorker(s, { name, kind, contact }, newId("w"), newToken()));
+            setMsg(`${name.trim()}さんを追加しました。下の一覧のいちばん上に出ています。`);
+            setName("");
+            setContact("");
+          }}
+        >
+          追加する
+        </button>
+      </Card>
       <p className="text-sm text-muted">
-        一人ずつ、専用のページのURLがあります。LINEで送ると、ログインなしで予定の確認と回答ができます。
+        一覧は、新しく追加した人が上です。一人ずつ、専用のページのURLがあります。LINEで送ると、ログインなしで予定の確認と回答ができます。
       </p>
 
       <div className="flex flex-col gap-3">
-        {state.workers.map((w) => {
+        {[...state.workers].reverse().map((w) => {
           const unanswered = upcoming.filter(
             (d) => !state.answers.some((a) => a.dayId === d.id && a.workerId === w.id),
           ).length;
@@ -51,37 +82,6 @@ export default function WorkersPage() {
         })}
       </div>
 
-      <Card className="mt-2">
-        <b>働き手を追加</b>
-        {msg && <Notice>{msg}</Notice>}
-        <Field label="名前" htmlFor="w-name">
-          <input id="w-name" className={inputCls} value={name} onChange={(e) => setName(e.target.value)} />
-        </Field>
-        <Field label="区分" htmlFor="w-kind">
-          <select id="w-kind" className={inputCls} value={kind} onChange={(e) => setKind(e.target.value as WorkerKind)}>
-            {WORKER_KINDS.map((k) => (
-              <option key={k}>{k}</option>
-            ))}
-          </select>
-        </Field>
-        <Field label="連絡先（LINEの名前や電話番号。なくてもよい）" htmlFor="w-contact">
-          <input id="w-contact" className={inputCls} value={contact} onChange={(e) => setContact(e.target.value)} />
-        </Field>
-        <p className="text-xs text-muted">在留資格などの確認は、アプリでは行いません。</p>
-        <button
-          type="button"
-          className={btn.main}
-          disabled={!name.trim()}
-          onClick={() => {
-            update((s) => addWorker(s, { name, kind, contact }, newId("w"), newToken()));
-            setMsg(`${name.trim()}さんを追加しました。専用ページのURLは、上の一覧の一番下にあります。`);
-            setName("");
-            setContact("");
-          }}
-        >
-          追加する
-        </button>
-      </Card>
     </>
   );
 }
