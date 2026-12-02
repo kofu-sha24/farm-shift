@@ -1,7 +1,7 @@
 /** 働き手の区分。在留資格などの法令の判断はアプリでは行わない（区分の表示だけ）。 */
-export type WorkerKind = "家族" | "パート" | "短期" | "週末" | "技能実習" | "近所の手伝い";
+export type WorkerKind = "家族" | "パート" | "短期" | "週末" | "技能実習" | "特定技能" | "留学生" | "近所の手伝い";
 
-export const WORKER_KINDS: WorkerKind[] = ["家族", "パート", "短期", "週末", "技能実習", "近所の手伝い"];
+export const WORKER_KINDS: WorkerKind[] = ["家族", "パート", "短期", "週末", "技能実習", "特定技能", "留学生", "近所の手伝い"];
 
 export type Worker = {
   id: string;
